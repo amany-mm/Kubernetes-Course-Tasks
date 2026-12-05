@@ -1,0 +1,4 @@
+# Kubernetes client certificates and keys (any path)
+*.crt
+*.csr
+*.key
