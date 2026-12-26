@@ -1,0 +1,49 @@
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+  pullPolicy: IfNotPresent
+  readinessPath: /ready
+  pdb:
+    minAvailable: 1
+  service:
+    port: 80
+    targetPort: 8000
+  env:
+    APP_TITLE: "hello in MLOPS MENA COMMUNITY"
+    APP_ENV: "dev"
+    MYSQL_WRITE_HOST: "mysql-write"
+    MYSQL_READ_HOST: "mysql-read"
+    MYSQL_PORT: "3306"
+    MYSQL_DATABASE: "webapp"
+
+mysqlWrite:
+  replicaCount: 1
+  image:
+    repository: webapp-mysql
+    tag: task3
+  pullPolicy: IfNotPresent
+
+mysqlRead:
+  replicaCount: 2
+  image:
+    repository: webapp-mysql
+    tag: task3
+  pullPolicy: IfNotPresent
+
+mysql:
+  auth:
+    rootPassword: "rootpass123"
+    appUser: "webapp"
+    appPassword: "webapp123"
+    replicationUser: "repl"
+    replicationPassword: "repl123"
+
+storage:
+  nodeName: "minikube-m02"
+  hostPath: "/data/webapp-mysql"
+  pv:
+    size: "2Gi"
+  pvc:
+    size: "2Gi"
